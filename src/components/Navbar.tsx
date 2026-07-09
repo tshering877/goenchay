@@ -23,10 +23,6 @@ export default function Navbar() {
         <Link to="/cart" style={styles.iconLink}>
           <ShoppingCart size={22} />
         </Link>
-
-        <Link to="/" style={styles.iconLink}>
-          <Globe2 size={22} />
-        </Link>
       </div>
     </nav>
   );

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import banner from "../assets/banner.png";
 import kira1 from "../assets/kira1.png";
@@ -18,6 +19,7 @@ type Product = {
   category: string;
   image: string;
 };
+
 
 const allProducts: Product[] = [
   {
@@ -103,13 +105,28 @@ export default function Catalogue() {
         <main style={styles.gridArea}>
           <div style={styles.productGrid}>
             {products.map((product) => (
-              <div key={product.id} style={styles.card}>
-                <img src={product.image} alt={product.name} style={styles.productImg} />
-                <h2 style={styles.productName}>{product.name}</h2>
-                <p style={styles.price}>{product.price}</p>
-              </div>
-            ))}
-          </div>
+              <Link 
+                key={product.id}
+                to={`/product/${product.id}`}
+                style={{
+                  textDecoration: "none",
+                  color: "inherit",
+                }}
+              >
+          
+                <div style={styles.card}>
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    style={styles.productImg}
+                  />
+                  <h2 style={styles.productName}>{product.name}</h2>
+
+                  <p style={styles.price}>{product.price}</p>
+                </div>
+              </Link>
+           ))}
+        </div>
         </main>
       </div>
     </div>

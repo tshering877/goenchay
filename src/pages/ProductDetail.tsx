@@ -1,12 +1,41 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import banner from "../assets/banner.png";
-import productImg from "../assets/kira1.png";
-import like1 from "../assets/kira2.png";
-import like2 from "../assets/kira.png";
+import kira1 from "../assets/kira1.png";
+import kira2 from "../assets/kira2.png";
+import kira from "../assets/kira.png";
+import gho1 from "../assets/gho1.png";
+import bag1 from "../assets/bag1.png";
+import kera1 from "../assets/kera1.png";
+
+const products = [
+  { id: 1, name: "Silk on Silk Kishuthara", price: "$2780", category: "Kira", image: kira1, code: "#K1234", material: "Pure Silk" },
+  { id: 2, name: "Silk on Cotton with Butterfly Motifs", price: "$390", category: "Kira", image: kira2, code: "#K1235", material: "Silk on Cotton" },
+  { id: 3, name: "Kishuthara Silk Sling Bag", price: "$200", category: "Accessories", image: bag1, code: "#A1234", material: "Silk" },
+  { id: 4, name: "Intricate Pattern Kira", price: "$920", category: "Kira", image: kira, code: "#K1236", material: "Cotton Silk" },
+  { id: 5, name: "Silk on Silk Hor Gho", price: "$1050", category: "Gho", image: gho1, code: "#G1234", material: "Pure Silk" },
+  { id: 6, name: "Traditional Belt", price: "$280", category: "Accessories", image: kera1, code: "#A1235", material: "Handwoven Textile" },
+];
 
 export default function ProductDetail() {
+  const { id } = useParams();
   const navigate = useNavigate();
+
+  const product = products.find((p) => p.id === Number(id));
+
+  if (!product) {
+    return <h1 style={{ padding: "40px" }}>Product not found</h1>;
+  }
+
+  const addToCart = () => {
+    const existingCart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    const updatedCart = [...existingCart, product];
+
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+    alert(`${product.name} added to cart!`);
+  };
 
   return (
     <div style={styles.page}>
@@ -16,45 +45,26 @@ export default function ProductDetail() {
         <section style={styles.top}>
           <div style={styles.imageBox}>
             <div style={styles.badge}>NEW</div>
-            <img src={productImg} style={styles.mainImg} />
+            <img src={product.image} style={styles.mainImg} />
           </div>
 
           <div style={styles.info}>
-            <h1 style={styles.title}>
-              Silk on Silk Kishuthara <br /> with rich motifs
-            </h1>
+            <h1 style={styles.title}>{product.name}</h1>
 
             <p style={styles.text}>Availability: In Stock</p>
-            <p style={styles.text}>Item code: #K1234</p>
-            <p style={styles.text}>Material: Pure Silk</p>
+            <p style={styles.text}>Item code: {product.code}</p>
+            <p style={styles.text}>Material: {product.material}</p>
 
-            <h2 style={styles.price}>PRICE 2,780$</h2>
+            <h2 style={styles.price}>PRICE {product.price}</h2>
 
             <div style={styles.buttons}>
-              <button style={styles.btn}>Add to Cart</button>
-              <button style={styles.btn} onClick={() => navigate("/catalogue")}>
+              <button style={styles.btn} onClick={addToCart}>
+                Add to Cart
+              </button>
+
+              <button style={styles.btn} onClick={() => navigate(-1)}>
                 Back
               </button>
-            </div>
-          </div>
-        </section>
-
-        <section style={styles.likeSection}>
-          <h2 style={styles.likeTitle}>You May Also Like...</h2>
-
-          <div style={styles.likeGrid}>
-            <div style={styles.likeCard}>
-              <img src={like1} style={styles.likeImg} />
-              <h3 style={styles.likeName}>
-                Exquisite Black Silk on <br /> Cotton Kira
-              </h3>
-            </div>
-
-            <div style={styles.likeCard}>
-              <img src={like2} style={styles.likeImg} />
-              <h3 style={styles.likeName}>
-                Stunning Navy & brick Silk on <br /> Cotton Half Kira
-              </h3>
             </div>
           </div>
         </section>
@@ -65,10 +75,10 @@ export default function ProductDetail() {
 
 const styles: Record<string, React.CSSProperties> = {
   page: {
-    minHeight: "100vh",
+    minHeight: "calc(100vh - 68px)",
     backgroundColor: "#eee7dc",
     fontFamily: "Georgia, serif",
-    color: "#111",
+    overflowX: "hidden",
   },
 
   banner: {
@@ -79,26 +89,31 @@ const styles: Record<string, React.CSSProperties> = {
   },
 
   container: {
-    padding: "40px 50px 60px",
+    width: "92%",
+    maxWidth: "1150px",
+    margin: "0 auto",
+    padding: "35px 0",
   },
 
   top: {
     display: "grid",
-    gridTemplateColumns: "420px 1fr",
-    gap: "70px",
-    alignItems: "start",
+    gridTemplateColumns: "40% 60%",
+    gap: "45px",
+    alignItems: "center",
   },
 
   imageBox: {
     position: "relative",
-    width: "400px",
-    height: "500px",
+    width: "100%",
+    maxWidth: "400px",
+    height: "470px",
   },
 
   mainImg: {
     width: "100%",
     height: "100%",
     objectFit: "cover",
+    display: "block",
   },
 
   badge: {
@@ -107,8 +122,8 @@ const styles: Record<string, React.CSSProperties> = {
     left: 0,
     backgroundColor: "#ff3131",
     color: "white",
-    width: "66px",
-    height: "95px",
+    width: "62px",
+    height: "90px",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -118,76 +133,43 @@ const styles: Record<string, React.CSSProperties> = {
   },
 
   info: {
-    paddingTop: "5px",
+    width: "100%",
   },
 
   title: {
-    fontSize: "44px",
-    lineHeight: "54px",
-    margin: "0 0 12px",
+    fontSize: "42px",
+    lineHeight: "50px",
+    margin: "0 0 18px",
     fontWeight: 900,
   },
 
   text: {
-    fontSize: "25px",
-    margin: "0 0 18px",
+    fontSize: "24px",
+    margin: "0 0 16px",
   },
 
   price: {
-    fontSize: "42px",
-    margin: "45px 0 28px",
+    fontSize: "40px",
+    margin: "38px 0 28px",
     fontWeight: 900,
   },
 
   buttons: {
     display: "flex",
-    justifyContent: "space-between",
     gap: "60px",
-    maxWidth: "650px",
+    flexWrap: "wrap",
   },
 
   btn: {
-    width: "270px",
-    height: "65px",
+    width: "250px",
+    height: "60px",
     border: "none",
     borderRadius: "14px",
     backgroundColor: "#806c61",
     color: "black",
-    fontSize: "30px",
+    fontSize: "28px",
     fontWeight: 900,
     fontFamily: "Georgia, serif",
     cursor: "pointer",
-  },
-
-  likeSection: {
-    marginTop: "42px",
-    marginLeft: "460px",
-  },
-
-  likeTitle: {
-    fontSize: "28px",
-    marginBottom: "25px",
-  },
-
-  likeGrid: {
-    display: "flex",
-    gap: "150px",
-  },
-
-  likeCard: {
-    width: "300px",
-  },
-
-  likeImg: {
-    width: "300px",
-    height: "360px",
-    objectFit: "cover",
-  },
-
-  likeName: {
-    fontSize: "22px",
-    lineHeight: "26px",
-    marginTop: "15px",
-    fontWeight: 900,
   },
 };
